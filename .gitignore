@@ -1,0 +1,38 @@
+# Experimental Adaptive-FDSE variants
+algorithm/fdse_adaptive.py
+algorithm/fdse_adaptive_v2.py
+algorithm/fdse_adaptive_v3.py
+algorithm/fdse_adaptive_v5_qp.py
+algorithm/fdse_adaptive_v6.py
+
+# Office-Caltech10 generated logs: ignore tuning, diagnostic, and smoke runs
+# Keep the ten completed five-seed report logs visible.
+task/office_caltech10_c4/log/*TuneLogger.log
+task/office_caltech10_c4/log/*fdse_adaptive*.log
+task/office_caltech10_c4/log/*R2*PerRunLogger.log
+task/PACS_c4/log/*.log
+fdse_table1.log
+
+# Memory-mapped datasets, run records, checkpoints, and Python caches
+**/.mmap/
+**/.cache/
+task/**/record/*.json
+task/**/record/*.pth
+**/__pycache__/
+*.py[cod]
+
+!task/office_caltech10_c4/log/*fdse_adaptive_v4*R500*PerRunLogger.log
+
+# Generated reports and presentation drafts
+COMP895___Federated_Learning.pdf
+Project_2026.pdf
+Project_2026_presentation_outline.md
+Project_2026_presentation.tex
+Project_2026_report_draft.md
+Project_2026_report_draft.tex
+
+# Reference paper kept local only
+Wang_Federated_Learning_with_Domain_Shift_Eraser_CVPR_2025_paper (1).pdf
+
+# Report image assets
+Federated Distillation.jpg
