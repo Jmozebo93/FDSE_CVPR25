@@ -1,5 +1,6 @@
 import argparse
 import os.path
+from datetime import date, datetime
 
 import numpy as np
 import yaml
@@ -17,6 +18,7 @@ def read_args():
     parser.add_argument('--domain', help='name of method', action='store_true', default=False)
     parser.add_argument('--metric', type=str, help='the name of metric', default='accuracy')
     parser.add_argument('--only_average', help='if only show the averaging result', action='store_true', default=False)
+    parser.add_argument('--date', type=date.fromisoformat, help='only include records modified on YYYY-MM-DD')
     return parser.parse_known_args()
 
 def max_log(x, op={}):
@@ -113,6 +115,11 @@ if __name__ == '__main__':
             if args.simulator != '': option['simulator'] = [args.simulator]
             # config = args.config
             records = fea.load_records(os.path.join('task', task), algorithm, option)
+            if args.date is not None:
+                records = [
+                    record for record in records
+                    if datetime.fromtimestamp(os.path.getmtime(record.rec_path)).date() == args.date
+                ]
             tb = fea.Table(records)
 
             if not args.domain:

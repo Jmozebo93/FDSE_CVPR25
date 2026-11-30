@@ -12,9 +12,11 @@
 python run_single.py --task office_caltech10_c4 --algorithm fdse --gpu 0 --load_mode mmap --config ./config/office/fdse.yml --logger PerRunLogger --seed 2
 
 python run_single.py --task PACS_c4 --algorithm fdse --gpu 0 --load_mode mmap --config ./config/pacs/fdse.yml --logger PerRunLogger --seed 2
+
+python run_single.py --task domainnet_c6 --algorithm fdse --gpu 0 --load_mode mmap --config ./config/domainnet.yml --logger PerRunLogger --seed 2
 ```
 
-You can also use `run_seed.py` to run multiple random seeds in parallel to obtain the main results in the paper.
+You can also use `run.py` to run multiple random seeds in parallel to obtain the main results in the paper.
 
 The console will output log like
 ```shell
