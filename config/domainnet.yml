@@ -4,7 +4,7 @@ weight_decay: 1e-3
 lr_scheduler: 0
 learning_rate_decay: 0.9998
 num_rounds: 500
-num_epochs: 1
+num_epochs: 5 # Wang et al. mentioned using 5 epochs for DomainNet. So, for reproducibility, we follow their setting by changing the epoch from 1 to 5.
 clip_grad: 10
 sample: full
 proportion: 1.0
